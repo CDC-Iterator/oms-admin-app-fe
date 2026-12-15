@@ -146,6 +146,7 @@ export default function FulfillmentLines() {
     ...filterParams,
     stage: stage || READY,
     invoice: searchParams.get("invoice") || undefined,
+    bottleneck: searchParams.get("bottleneck") || undefined,
     pos_push: searchParams.get("pos_push") || undefined,
     waiting_hours: searchParams.get("waiting_hours") || undefined,
     ordering: orderingParam,
@@ -302,7 +303,7 @@ export default function FulfillmentLines() {
             Reconcile orders…
           </Button>
         )}
-        <ViewFilterChips table={table} onClear={clearFilters} keys={["invoice", "waiting_hours", "pos_push"]} />
+        <ViewFilterChips table={table} onClear={clearFilters} keys={["invoice", "waiting_hours", "pos_push", "bottleneck"]} />
         <SavedViews resource="fulfillments" params={savedView.params} onApply={savedView.applyKeepingSearch} useCount={useViewCount} ignoreParams={["search"]} allParams={ALL_PARAMS} />
       </div>
 

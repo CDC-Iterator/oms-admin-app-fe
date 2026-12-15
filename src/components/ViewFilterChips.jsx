@@ -4,6 +4,16 @@ import { useSearchParams } from "react-router-dom";
 import { dateRangeLabel } from "../lib/dateRange.js";
 import { qtyRangeLabel } from "../lib/qtyRange.js";
 
+const BOTTLENECKS = {
+  no_barcode: "No barcode suggested",
+  no_invoice: "Barcode suggested, no invoice",
+  not_booked: "Invoiced, shipment not booked",
+  not_dispatched: "Booked, not dispatched",
+  not_delivered: "Dispatched, not delivered",
+  rto: "RTO",
+  fulfilled_cancelled: "Fulfilled, then cancelled",
+};
+
 // Filters that arrive from a dashboard card or a saved view and have no column header.
 const LABELS = {
   created: (v) => (v === "today" ? "Created today" : `Created ${v}`),
@@ -13,6 +23,7 @@ const LABELS = {
   unit_status: (v) => (v === "none" ? "No unit available" : `Unit ${v}`),
   invoice: (v) => (v === "missing" ? "No POS invoice yet" : `Invoice ${v}`),
   dropship: (v) => (v === "true" ? "ShipTurtle (dropship)" : "Not dropship"),
+  bottleneck: (v) => BOTTLENECKS[v] ?? `Stuck: ${v}`,
   pos_push: (v) => (v === "not_sent" ? "Not sent to POS" : `POS push: ${v}`),
   pos_eligible: () => "POS-processable",
   topic: (v) => `Topic: ${v}`,
