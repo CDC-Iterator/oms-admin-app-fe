@@ -32,7 +32,7 @@ import { formatPlacedDate } from "../lib/utils.js";
 
 const PAGE_SIZE = 50;
 // Column widths live on a <colgroup> so the table keeps its layout when the action bar replaces the header.
-const COLUMN_WIDTHS = [3, 16, 8, 8, 9, 8, 3, 8, 10, 7, 8, 6, 6];
+const COLUMN_WIDTHS = [3, 16, 8, 6, 8, 9, 8, 3, 8, 10, 7, 8, 6];
 // LineFulfillment.Stage — apps.orders.models. `all` (the "All" tab) turns the stage filter off.
 const STAGES = [
   { value: "ready_to_ship", label: "Ready to ship" },
@@ -408,6 +408,7 @@ export default function FulfillmentLines() {
                 <TableHead className="w-[8%] shadow-[inset_0_-1px_0_0_var(--border)]">
                   <ColumnHeader column={table.getColumn("order")} title="Order" />
                 </TableHead>
+                <TableHead className="shadow-[inset_0_-1px_0_0_var(--border)]">Destination</TableHead>
                 <TableHead className="w-[10%] shadow-[inset_0_-1px_0_0_var(--border)]">Invoice</TableHead>
                 <TableHead className="w-[9%] shadow-[inset_0_-1px_0_0_var(--border)]">
                   <ColumnHeader column={table.getColumn("placed_at")} title="Date" />
@@ -425,7 +426,6 @@ export default function FulfillmentLines() {
                   <ColumnHeader column={table.getColumn("allocated_location")} title="Location" />
                 </TableHead>
                 <TableHead className="shadow-[inset_0_-1px_0_0_var(--border)]">Customer</TableHead>
-                <TableHead className="shadow-[inset_0_-1px_0_0_var(--border)]">Destination</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody className={isFetching ? "opacity-60 transition-opacity" : "transition-opacity"}>
@@ -485,6 +485,15 @@ export default function FulfillmentLines() {
                       {row.order_name}
                     </Link>
                   </TableCell>
+                  <TableCell
+                    className="truncate"
+                    title={[row.shipping_city, row.shipping_pincode, row.delivery_method].filter(Boolean).join(" · ") || undefined}
+                  >
+                    <div className="leading-tight">
+                      <div className="truncate">{[row.shipping_city, row.shipping_pincode].filter(Boolean).join(" · ") || "—"}</div>
+                      {row.delivery_method && <div className="truncate text-[11px] text-muted-foreground">{row.delivery_method}</div>}
+                    </div>
+                  </TableCell>
                   <TableCell className="truncate font-mono" title={row.invoice_id || undefined}>
                     {row.invoice_id || "—"}
                   </TableCell>
@@ -538,15 +547,6 @@ export default function FulfillmentLines() {
                   </TableCell>
                   <TableCell className="truncate" title={row.customer_name || undefined}>
                     {row.customer_name || "—"}
-                  </TableCell>
-                  <TableCell
-                    className="truncate"
-                    title={[row.shipping_city, row.shipping_pincode, row.delivery_method].filter(Boolean).join(" · ") || undefined}
-                  >
-                    <div className="leading-tight">
-                      <div className="truncate">{[row.shipping_city, row.shipping_pincode].filter(Boolean).join(" · ") || "—"}</div>
-                      {row.delivery_method && <div className="truncate text-[11px] text-muted-foreground">{row.delivery_method}</div>}
-                    </div>
                   </TableCell>
                 </TableRow>
               ))}
